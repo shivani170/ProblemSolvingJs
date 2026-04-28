@@ -1,0 +1,11 @@
+Array manipulation
+
+Searching
+
+Debouncing / throttling
+
+Memoization
+
+Tree traversal (for UI structures)
+
+Virtual DOM rendering performance
