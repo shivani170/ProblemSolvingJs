@@ -1,4 +1,4 @@
-const strs = ["eat", "tea", "tan", "ate", "nat", "bat"];
+const strs = ["eat", "tea", "tan", "ate", "nat", "bat", "tab", "ate"];
 // Output: [["bat"],["nat","tan"],["ate","eat","tea"]]
 
 const deepEqual = (m1, m2) => {
@@ -41,58 +41,58 @@ const isAnagram = (s, t) => {
 };
 
 // ga-1
-// const groupAnagram = (strs) => {
-//   let parentArr = [];
-//   const newMap = new Map();
+const groupAnagram = (strs) => {
+  let parentArr = [];
+  const newMap = new Map();
 
-//   for (let i = 0; i < strs.length; i++) {
-//     console.log("newMap", newMap);
+  for (let i = 0; i < strs.length; i++) {
+    console.log("newMap", newMap);
 
-//     if (newMap.has(strs[i])) continue;
+    if (newMap.has(strs[i])) continue;
 
-//     let childArr = [strs[i]];
-//     newMap.set(strs[i], true);
+    let childArr = [strs[i]];
+    newMap.set(strs[i], true);
 
-//     for (let j = i + 1; j < strs.length; j++) {
-//       if (!newMap.get(strs[j]) && isAnagram(strs[i], strs[j])) {
-//         childArr.push(strs[j]);
-//         newMap.set(strs[j], true);
-//       }
-//     }
-//     parentArr.push(childArr);
-//   }
+    for (let j = i + 1; j < strs.length; j++) {
+      if (!newMap.get(strs[j]) && isAnagram(strs[i], strs[j])) {
+        childArr.push(strs[j]);
+        newMap.set(strs[j], true);
+      }
+    }
+    parentArr.push(childArr);
+  }
 
-//   console.log(parentArr);
-// };
-
+  console.log(parentArr);
+};
+groupAnagram(strs)
 // ga-2
 
-// const groupAnagram = (strs) => {
-//   let parentArr = [];
-//   let visited = new Array(strs.length).fill(false);
+const groupAnagram2 = (strs) => {
+  let parentArr = [];
+  let visited = new Array(strs.length).fill(false);
 
-//   for (let i = 0; i < strs.length; i++) {
-//      if (visited[i]) continue;
+  for (let i = 0; i < strs.length; i++) {
+     if (visited[i]) continue;
 
-//     let childArr = [strs[i]];
-//     visited[i] = true;
+    let childArr = [strs[i]];
+    visited[i] = true;
 
-//     for (let j = i + 1; j < strs.length; j++) {
-//       if (!visited[j] && isAnagram(strs[i], strs[j])) {
-//         childArr.push(strs[j]);
-//         visited[j] = true;
-//       }
-//     }
-//     parentArr.push(childArr);
-//   }
+    for (let j = i + 1; j < strs.length; j++) {
+      if (!visited[j] && isAnagram(strs[i], strs[j])) {
+        childArr.push(strs[j]);
+        visited[j] = true;
+      }
+    }
+    parentArr.push(childArr);
+  }
 
-//   console.log(parentArr);
-// };
+  console.log(parentArr);
+};
 
-// groupAnagram(strs);
+// groupAnagram2(strs);
 
 // ga-3
-const groupAnagram = (strs) => {
+const groupAnagram3 = (strs) => {
   const newMap = new Map();
 
   for (let i = 0; i < strs.length; i++) {
@@ -107,13 +107,13 @@ const groupAnagram = (strs) => {
   console.log(parentArr);
 };
 
-n is number of strings
-m is the average length of a word
-n * mlogm
+// n is number of strings
+// m is the average length of a word
+// n * mlogm
 
-n * m
+// n * m
 
-groupAnagram(strs);
+// groupAnagram3(strs);
 
 // i=0=>"eat" j=1=>"tea"
 // i=0=>"eat" j=2=>"tan"
